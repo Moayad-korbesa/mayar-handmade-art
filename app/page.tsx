@@ -1,69 +1,110 @@
-import Image from "next/image";
+import Link from "next/link";
+import ProductCard from "@/components/ProductCard";
+import { categories, products } from "@/data/products";
+import { wa } from "@/data/site";
+
+const perks = [
+  ["قطع يدوية فريدة", "تُصنع بعناية في دفعات مصغرة للحفاظ على أدق التفاصيل."],
+  ["مكونات وخامات طبيعية", "شمع صويا عضوي نقي، زبدة شيا خام، وخيوط قطنية آمنة."],
+  ["مُصممة للإهداء الفاخر", "صناديق فاخرة مع بطاقات تهنئة مخطوطة باليد."],
+];
+const steps = [
+  ["اختر قطعتك المفضلة", "من الكونكريت، الشمع، الصابون، الأطقم، أو البوكسات."],
+  ['اضغط "اطلب عبر واتساب"', "ليتم تحويل طلبك مباشرة لصاحبة المشروع."],
+  ["تنسيق اللون والرائحة", "نرشدك للألوان والروائح المتوفرة ونتمم الشراء."],
+];
+const reasons = [
+  ["خامات طبيعية وآمنة 100%", "دون بارابين أو مواد ضارة."],
+  ["تصاميم يدوية فريدة", "تفاصيل خاصة تجعل كل قطعة لا تتكرر."],
+  ["تواصل مباشر عبر واتساب", "استشارات شخصية وتنسيق طلبات وألوان."],
+  ["تغليف صديق للبيئة", "أكياس قطنية وعبوات معاد تدويرها."],
+];
+// آراء تجريبية من التصميم: استبدلها بآراء حقيقية
+const reviews = [
+  ["سارة المنصور", "الرياض", "شمعة حلم الجمشت وإناء الخزف أضافا لغرفة نومي سحراً وهدوءاً لا يوصف."],
+  ["عبدالرحمن الشريف", "جدة", "طلبت صينية الريزن مع باقة هدايا مخصصة، والتغليف أبهر كل الضيوف."],
+  ["نورة القحطاني", "الدمام", "صابون الورد المخملي ومعلقة المكرمية أضافا لمسة دافئة لمنزلي."],
+];
+
+function Cards({ items, cols, numbered }: { items: string[][]; cols: string; numbered?: boolean }) {
+  return (
+    <div className={`grid ${cols}`}>
+      {items.map(([title, text], i) => (
+        <div className="card reveal" key={title}>
+          {numbered && <b className="num">{(i + 1).toLocaleString("ar-EG")}</b>}
+          <h3>{title}</h3><p>{text}</p>
+        </div>
+      ))}
+    </div>
+  );
+}
 
 export default function Home() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
+    <>
+      <section className="hero"><div className="wrap split">
+        <div>
+          <span className="pill">صُنعت يدوياً بكل حب في دفعات صغيرة ومحدودة</span>
+          <h1>أضفوا لمسة من <em>دفء الحِرفة</em> وفخامة الصنع اليدوي</h1>
+          <p>شموع صويا طبيعية مسكوبة يدوياً، صابون نباتي فاخر، صواني ريزن، وديكورات مكرمية منسوجة بإتقان.</p>
+          <Link className="btn" href="/store/">استكشف المجموعة</Link> <a className="btn ghost" href="#story">قصتنا ورؤيتنا</a>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+        <figure><img src="/images/hero.jpg" alt="شموع ميار" /><figcaption>تشكيلة الفخامة المتكاملة</figcaption></figure>
+      </div></section>
+
+      <section id="story" className="alt"><div className="wrap">
+        <div className="split reveal">
+          <img className="round" src="/images/story.jpg" alt="صناعة الشمع يدوياً" />
+          <div>
+            <h2>صُنعت لتهدئة الروح، وشُكّلت بإتقان وشغف</h2>
+            <p>في «ميار للحرف اليدوية»، نؤمن بأن القطع المصنوعة باليد تحمل روح صانعها، فهي ليست مجرد مقتنيات، بل طقس يومي من السكينة والفخامة الهادئة.</p>
+            <p>نلتزم باستخدام أنقى الخامات الطبيعية والآمنة، بعيداً عن التصنيع الآلي.</p>
+          </div>
         </div>
-      </main>
-    </div>
+        <Cards items={perks} cols="three" />
+      </div></section>
+
+      <section><div className="wrap">
+        <div className="head"><h2>تجربة شراء مريحة وسلسة عبر واتساب</h2><p>بلا تعقيدات أو إجراءات دفع مطولة.</p></div>
+        <Cards items={steps} cols="three center" numbered />
+      </div></section>
+
+      <section><div className="wrap">
+        <div className="head"><h2>أقسام الحِرف اليدوية المختارة</h2></div>
+        <div className="grid five">
+          {categories.map((c) => (
+            <Link key={c.id} href={`/store/?c=${c.id}`} className="cat reveal">
+              <img src={`/images/${c.image}.jpg`} alt="" loading="lazy" />
+              <span><h3>{c.name}</h3><small>{c.text}</small></span>
+            </Link>
+          ))}
+        </div>
+      </div></section>
+
+      <section className="alt"><div className="wrap">
+        <div className="head"><h2>إبداعات ميار المميزة</h2></div>
+        <div className="grid four">{["amethyst-dream", "heritage-vase", "velvet-rose", "golden-galaxy"].map((s) => <ProductCard key={s} p={products.find((p) => p.slug === s)!} />)}</div>
+      </div></section>
+
+      <section><div className="wrap">
+        <div className="head"><h2>لماذا يختار أصحاب الذوق الرفيع «ميار»؟</h2></div>
+        <Cards items={reasons} cols="four" />
+      </div></section>
+
+      <section className="alt"><div className="wrap">
+        <div className="head"><h2>لحظات لا تُنسى في ذاكرة أحبتنا</h2></div>
+        <div className="grid three">
+          {reviews.map(([name, city, text]) => (
+            <blockquote className="card reveal" key={name}><div className="gold">★★★★★</div><p>{text}</p><b>{name}</b> <small>{city}</small></blockquote>
+          ))}
+        </div>
+      </div></section>
+
+      <section className="hero"><div className="wrap head reveal">
+        <h2>هل أنتم مستعدون لتزيين مساحتكم بلمسة يدوية تأسر الحواس؟</h2>
+        <p>تواصلوا معنا لطلب قطع مخصصة، توزيعات المناسبات والأعراس.</p>
+        <a className="btn" href={wa()}>اطلب عبر واتساب الآن</a>
+      </div></section>
+    </>
   );
 }
