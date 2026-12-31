@@ -504,3 +504,37 @@ footer .grid a {
     transform: none;
   }
 }
+/* Store: two products per row on mobile */
+@media (max-width: 900px) {
+  .filters ~ .grid.four {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+  .filters ~ .grid .product {
+    padding: 8px;
+    gap: 6px;
+  }
+  .filters ~ .grid .product h3 {
+    font-size: 0.95rem;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+  }
+  .filters ~ .grid .product small {
+    font-size: 0.75rem;
+  }
+  .filters ~ .grid .product .btn {
+    padding: 6px 4px;
+    font-size: 0.8rem;
+  }
+  .filters ~ .grid .badge {
+    top: 6px;
+    right: 6px;
+    padding: 0 8px;
+    font-size: 0.7rem;
+  }
+}
+.price {
+  color: var(--gold);
+  font-weight: 700;
+  margin: 0;
+}

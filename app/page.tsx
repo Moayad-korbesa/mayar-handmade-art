@@ -23,23 +23,7 @@ const reasons = [
   ["تغليف صديق للبيئة", "أكياس قطنية وعبوات معاد تدويرها."],
 ];
 // آراء تجريبية من التصميم: استبدلها بآراء حقيقية
-const reviews = [
-  [
-    "سارة المنصور",
-    "الرياض",
-    "شمعة حلم الجمشت وإناء الخزف أضافا لغرفة نومي سحراً وهدوءاً لا يوصف.",
-  ],
-  [
-    "عبدالرحمن الشريف",
-    "جدة",
-    "طلبت صينية الريزن مع باقة هدايا مخصصة، والتغليف أبهر كل الضيوف.",
-  ],
-  [
-    "نورة القحطاني",
-    "الدمام",
-    "صابون الورد المخملي ومعلقة المكرمية أضافا لمسة دافئة لمنزلي.",
-  ],
-];
+const reviews = [[]];
 
 function Cards({
   items,
@@ -175,23 +159,6 @@ export default function Home() {
             <h2>لماذا يختار أصحاب الذوق الرفيع «ميار»؟</h2>
           </div>
           <Cards items={reasons} cols="four" />
-        </div>
-      </section>
-
-      <section className="alt">
-        <div className="wrap">
-          <div className="head">
-            <h2>لحظات لا تُنسى في ذاكرة أحبتنا</h2>
-          </div>
-          <div className="grid three">
-            {reviews.map(([name, city, text]) => (
-              <blockquote className="card reveal" key={name}>
-                <div className="gold">★★★★★</div>
-                <p>{text}</p>
-                <b>{name}</b> <small>{city}</small>
-              </blockquote>
-            ))}
-          </div>
         </div>
       </section>
 
